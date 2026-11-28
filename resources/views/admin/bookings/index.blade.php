@@ -28,7 +28,12 @@
 
         <button type="submit"
                 class="btn btn-info">
-            Застосувати фільтр
+            Застосувати фільтри
+        </button>
+
+        <button type="submit"
+                class="btn btn-info">
+            Скинути фільтри
         </button>
 
     </form>
