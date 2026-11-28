@@ -17,8 +17,12 @@
                 class="form-select"
                 style="width: 200px;">
         <option value="all_booking_houses">Всі будинки</option>
-        @foreach($houses as $house)            
+        @foreach($houses as $house)
+            @if(isset($_GET['booking_houses']))            
+            <option value="{{ $house->name }}" {{ (  $_GET['booking_houses'] == $house->name ) ? 'selected' : ''}}>{{ $house->name }}</option>
+            @else
             <option value="{{ $house->name }}">{{ $house->name }}</option>
+            @endif
         @endforeach
         </select>
 
