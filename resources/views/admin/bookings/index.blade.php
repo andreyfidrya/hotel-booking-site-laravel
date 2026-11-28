@@ -6,6 +6,29 @@
         Додати бронювання
     </a>
 
+    <form method="get" action="" class="d-flex align-items-center gap-2 mb-4">
+
+        <label for="booking_houses" class="mb-0">
+            <h3>Будинки:</h3>
+        </label>
+
+        <select name="booking_houses"
+                id="booking_houses"
+                class="form-select"
+                style="width: 200px;">
+        <option value="all_booking_houses">Всі будинки</option>
+        @foreach($houses as $house)            
+            <option value="{{ $house->name }}">{{ $house->name }}</option>
+        @endforeach
+        </select>
+
+        <button type="submit"
+                class="btn btn-info">
+            Застосувати фільтр
+        </button>
+
+    </form>
+
     <table class="table table-bordered">
         <thead>
             <tr>

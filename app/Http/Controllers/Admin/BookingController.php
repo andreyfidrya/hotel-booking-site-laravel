@@ -16,9 +16,10 @@ class BookingController extends Controller
 {
     public function index()
     {
-        $bookings = Booking::all();               
+        $bookings = Booking::all();
+        $houses = House::all();               
         
-        return view('admin.bookings.index', compact('bookings'));
+        return view('admin.bookings.index', compact('bookings', 'houses'));
     }
 
     public function create(?House $house = null)
