@@ -15,7 +15,7 @@
         <select name="booking_houses"
                 id="booking_houses"
                 class="form-select"
-                style="width: 200px;">
+                style="width: 230px;">
         <option value="all_booking_houses">Всі будинки</option>
         @foreach($houses as $house)
             @if(isset($_GET['booking_houses']))            
