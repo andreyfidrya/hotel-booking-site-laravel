@@ -8,10 +8,6 @@
 
     <form method="get" action="" class="d-flex align-items-center gap-2 mb-4">
 
-        <label for="booking_houses" class="mb-0">
-            <h3>Будинки:</h3>
-        </label>
-
         <select name="booking_houses"
                 id="booking_houses"
                 class="form-select"
@@ -26,6 +22,20 @@
         @endforeach
         </select>
 
+        <select name="booking_statuses"
+                id="booking_statuses"
+                class="form-select"
+                style="width: 170px;">
+        <option value="all_booking_statuses">Всі статуси</option>
+        @foreach($statuses as $status)
+            @if(isset($_GET['booking_statuses']))
+            <option value="{{ $status }}" {{ (  $_GET['booking_statuses'] == $status ) ? 'selected' : ''}}>{{ $status }}</option>
+            @else
+            <option value="{{ $status }}">{{ $status }}</option>
+            @endif
+        @endforeach
+        </select>
+
         <button type="submit"
                 class="btn btn-info"
                 name="apply_filter">
@@ -33,7 +43,8 @@
         </button>
 
         <button type="submit"
-                class="btn btn-info">
+                class="btn btn-info"
+                name="empty-filters">
             Скинути фільтри
         </button>
 
@@ -59,7 +70,7 @@
         <tbody>
                @foreach($bookings as $booking)               
                 
-               @if(isset($_GET['booking_houses']) && $_GET['booking_houses'] == $booking->house->name && $_GET['booking_houses'] !== 'all_booking_houses' && isset($_GET['apply_filter'])) 
+               @if(isset($_GET['booking_houses']) && $_GET['booking_houses'] == $booking->house->name && isset($_GET['apply_filter'])) 
 
                 <tr>
                     <td style="text-align: center; vertical-align: middle;">{{$booking->house->name}}</td>
@@ -96,7 +107,7 @@
 
                 @endif
 
-                @if(isset($_GET['booking_houses']) && $_GET['booking_houses'] == 'all_booking_houses' || !isset($_GET['booking_houses']))
+                @if(isset($_GET['booking_houses']) && $_GET['booking_houses'] == 'all_booking_houses' && $_GET['booking_statuses'] == 'all_booking_statuses' || !isset($_GET['booking_houses']))
 
                 <tr>
                     <td style="text-align: center; vertical-align: middle;">{{$booking->house->name}}</td>
