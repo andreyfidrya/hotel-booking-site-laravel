@@ -12,4 +12,9 @@ class House extends Model
     {
         return $this->belongsTo(Housetype::class);
     }
+
+    public function bookings()
+    {
+        return $this->hasMany(Booking::class);
+    }
 }

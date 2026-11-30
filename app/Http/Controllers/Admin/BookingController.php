@@ -17,7 +17,7 @@ class BookingController extends Controller
     public function index()
     {
         $bookings = Booking::all();
-        $houses = House::all();               
+        $houses = House::all();       
         
         return view('admin.bookings.index', compact('bookings', 'houses'));
     }
