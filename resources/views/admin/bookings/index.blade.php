@@ -44,11 +44,10 @@
             Застосувати фільтри
         </button>
 
-        <button type="submit"
-                class="btn btn-info"
-                name="empty-filters">
+        <a href="{{ route('admin.bookings.index') }}"
+        class="btn btn-secondary">
             Скинути фільтри
-        </button>
+        </a>
 
     </form>
 
