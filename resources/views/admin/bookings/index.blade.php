@@ -107,7 +107,10 @@
 
                 @endif
 
-                @if(isset($_GET['booking_houses']) && $_GET['booking_houses'] == 'all_booking_houses' && $_GET['booking_statuses'] == 'all_booking_statuses' || !isset($_GET['booking_houses']))
+                @if((isset($_GET['booking_houses']) && $_GET['booking_houses'] == 'all_booking_houses') && $_GET['booking_statuses'] == 'all_booking_statuses' || !isset($_GET['booking_houses']) || !isset($_GET['booking_statuses']) || 
+                isset($_GET['booking_houses']) && isset($_GET['booking_statuses']) && $_GET['booking_houses'] == 'all_booking_houses' && $_GET['booking_statuses'] == $booking->status || !isset($_GET['booking_houses']) || !isset($_GET['booking_statuses']) ||
+                isset($_GET['booking_houses']) && isset($_GET['booking_statuses']) && $_GET['booking_houses'] == $booking->house->name && $_GET['booking_statuses'] == 'all_booking_statuses' || !isset($_GET['booking_houses']) || !isset($_GET['booking_statuses']) 
+                )
 
                 <tr>
                     <td style="text-align: center; vertical-align: middle;">{{$booking->house->name}}</td>
