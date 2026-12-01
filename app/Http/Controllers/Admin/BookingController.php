@@ -14,9 +14,8 @@ use Illuminate\Support\Facades\DB;
 
 class BookingController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $bookings = Booking::all();
         $houses = House::all();
         
         $statuses = [
@@ -24,6 +23,18 @@ class BookingController extends Controller
         'оплачен',
         'отменен',
         ];
+
+        $query = Booking::with('house');
+        
+        if ($request->filled('booking_house')) {
+            $query->where('house_id', $request->booking_house);
+        }
+
+        if ($request->filled('booking_status')) {
+            $query->where('status', $request->booking_status);
+        }
+
+        $bookings = $query->latest()->get();
         
         return view('admin.bookings.index', compact('bookings', 'houses', 'statuses'));
     }
