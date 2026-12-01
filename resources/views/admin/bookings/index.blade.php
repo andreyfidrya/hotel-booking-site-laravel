@@ -70,7 +70,7 @@
         <tbody>
                @foreach($bookings as $booking)               
                 
-               @if(isset($_GET['booking_houses']) && $_GET['booking_houses'] == $booking->house->name && isset($_GET['apply_filter'])) 
+                @if(isset($_GET['booking_houses']) && $_GET['booking_houses'] == $booking->house->name && isset($_GET['apply_filter']) && isset($_GET['booking_houses']) && $_GET['booking_statuses'] == $booking->status && isset($_GET['apply_filter']))  
 
                 <tr>
                     <td style="text-align: center; vertical-align: middle;">{{$booking->house->name}}</td>
