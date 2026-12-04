@@ -43,7 +43,8 @@
                     <option value="">Всі будинки</option>
 
                     @foreach($houses as $house)
-                        <option value="{{ $house->id }}">
+                        <option value="{{ $house->id }}"
+                            {{ request('booking_house') == $house->id ? 'selected' : '' }}>
                             {{ $house->name }}
                         </option>
                     @endforeach
@@ -94,9 +95,14 @@
                     class="form-select booking-filter-select"
                 >
                     <option value="">Всі статуси</option>
-                    <option value="неоплаченный">Неоплаченные</option>
-                    <option value="оплачен">Оплаченные</option>
-                    <option value="отменен">Отменённые</option>
+
+                    @foreach($statuses as $status)
+                        <option value="{{ $status }}"
+                            {{ request('booking_status') == $status ? 'selected' : '' }}>
+                            {{ $status }}
+                        </option>
+                    @endforeach
+                   
                 </select>
             </div>
 
