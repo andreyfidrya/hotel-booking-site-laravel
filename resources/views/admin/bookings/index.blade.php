@@ -1,55 +1,121 @@
 <x-layouts.admin>
+
+    <link rel="stylesheet" href="{{ asset('css/admin-custom.css') }}">
+    
     <h1 class="mb-4">Всі бронювания</h1>
 
     <a href="{{ route('admin.bookings.create') }}" 
        class="btn btn-success mb-4">
         Додати бронювання
     </a>
+    
+    <div class="mb-4">
 
-    <form method="get" action="" class="d-flex align-items-center gap-2 mb-4">
+        <h2 class="mb-3">Фільтрація бронювань</h2>
+        
+        <div class="mb-3">
+            <label for="bookingSearch" class="form-label booking-filter-label">
+                Пошук бронювань
+            </label>
 
-        <select name="booking_house"
-        class="form-select"
-        style="width: 230px;">
+            <input
+                type="text"
+                class="form-control"
+                id="bookingSearch"
+                placeholder="Ім'я, Прізвища, телефон або email..."
+            >
+        </div>        
 
-            <option value="">Всі будинки</option>
+        <h3 class="mb-3">Фільтри</h3>
 
-            @foreach($houses as $house)
-                <option value="{{ $house->id }}"
-                    {{ request('booking_house') == $house->id ? 'selected' : '' }}>
-                    {{ $house->name }}
-                </option>
-            @endforeach
+        <form method="GET" action="">
 
-        </select>
+            <div class="mb-3">
+                <label for="bookingHouse" class="form-label booking-filter-label">
+                    Будинок
+                </label>
 
-        <select name="booking_status"
-        class="form-select"
-        style="width: 170px;">
+                <select
+                    name="booking_house"
+                    id="bookingHouse"
+                    class="form-select booking-filter-select"
+                >
+                    <option value="">Всі будинки</option>
 
-            <option value="">Всі статуси</option>
+                    @foreach($houses as $house)
+                        <option value="{{ $house->id }}">
+                            {{ $house->name }}
+                        </option>
+                    @endforeach
 
-            @foreach($statuses as $status)
-                <option value="{{ $status }}"
-                    {{ request('booking_status') == $status ? 'selected' : '' }}>
-                    {{ $status }}
-                </option>
-            @endforeach
+                </select>
+            </div>
 
-        </select>
+            <div class="row mb-3">
 
-        <button type="submit"
-                class="btn btn-info"
-                name="apply_filter">
-            Застосувати фільтри
-        </button>
+                <div class="col-md-6">
+                    <label for="arrivalDate" class="form-label booking-filter-label">
+                        Дата заїзду
+                    </label>
 
-        <a href="{{ route('admin.bookings.index') }}"
-        class="btn btn-secondary">
-            Скинути фільтри
-        </a>
+                    <input
+                        type="text"
+                        name="arrival_date"
+                        id="arrivalDate"
+                        class="form-control booking-filter-date"
+                        placeholder="Від"
+                    >
+                </div>
 
-    </form>
+                <div class="col-md-6">
+                    <label for="departureDate" class="form-label booking-filter-label">
+                        Дата выїзду
+                    </label>
+
+                    <input
+                        type="text"
+                        name="departure_date"
+                        id="departureDate"
+                        class="form-control booking-filter-date"
+                        placeholder="До"
+                    >
+                </div>
+
+            </div>
+
+            <div class="mb-3">
+                <label for="bookingStatus" class="form-label booking-filter-label">
+                    Статус бронювання
+                </label>
+
+                <select
+                    name="booking_status"
+                    id="bookingStatus"
+                    class="form-select booking-filter-select"
+                >
+                    <option value="">Всі статуси</option>
+                    <option value="неоплаченный">Неоплаченные</option>
+                    <option value="оплачен">Оплаченные</option>
+                    <option value="отменен">Отменённые</option>
+                </select>
+            </div>
+
+            <div class="d-flex gap-2">
+
+                <button type="submit" class="btn btn-info">
+                    Застосувати фильтри
+                </button>
+
+                <a href="{{ route('admin.bookings.index') }}"
+                class="btn btn-secondary">
+                    Скинути фільтри
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
 
     <table class="table table-bordered">
         <thead>
