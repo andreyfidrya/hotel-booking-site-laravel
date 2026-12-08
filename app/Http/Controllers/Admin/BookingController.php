@@ -34,6 +34,10 @@ class BookingController extends Controller
             $query->where('status', $request->booking_status);
         }
 
+        if ($request->filled('booking_status')) {
+            $query->where('status', $request->booking_status);
+        }           
+
         $bookings = $query->latest()->get();
         
         return view('admin.bookings.index', compact('bookings', 'houses', 'statuses'));

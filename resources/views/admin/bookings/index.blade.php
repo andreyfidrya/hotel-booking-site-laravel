@@ -213,3 +213,18 @@
         </tbody>        
     </table>
 </x-layouts.admin>
+
+<script>
+$(document).ready(function () {
+    $('#arrivalDate').datepicker({
+        autoclose: true,
+        startDate: '+1d',
+        orientation: 'bottom'
+    });
+    $('#departureDate').datepicker({
+        autoclose: true,
+        startDate: '+2d',
+        orientation: 'bottom'
+    });
+});
+</script>
