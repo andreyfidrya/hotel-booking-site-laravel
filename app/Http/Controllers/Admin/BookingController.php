@@ -16,6 +16,8 @@ class BookingController extends Controller
 {
     public function index(Request $request)
     {
+        // dd($request->all());
+        
         $houses = House::all();
         
         $statuses = [
@@ -36,7 +38,18 @@ class BookingController extends Controller
 
         if ($request->filled('booking_status')) {
             $query->where('status', $request->booking_status);
-        }           
+        }
+        
+        if ($request->filled('arrival_date') && $request->filled('departure_date')) {
+
+            $arrivalDate = Carbon::createFromFormat('m/d/Y', $request->arrival_date)->format('Y-m-d');
+
+            $departureDate = Carbon::createFromFormat('m/d/Y', $request->departure_date)->format('Y-m-d');
+
+            $query->where('arrival_date', '<', $departureDate)
+                ->where('departure_date', '>', $arrivalDate);
+
+        }
 
         $bookings = $query->latest()->get();
         

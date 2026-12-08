@@ -174,41 +174,8 @@
                             </button>
                         </form> 
                     </td>                                  
-                </tr>                
-
-                <tr>
-                    <td style="text-align: center; vertical-align: middle;">{{$booking->house->name}}</td>
-                    <td style="text-align: center; vertical-align: middle;">{{$booking->full_name}}</td>
-                    <td style="text-align: center; vertical-align: middle;">{{$booking->phone}}</td>
-                    <td style="text-align: center; vertical-align: middle;">{{$booking->email}}</td>
-                    <td style="text-align: center; vertical-align: middle;">{{$booking->arrival_date->format('Y-m-d')}}</td>
-                    <td style="text-align: center; vertical-align: middle;">{{$booking->departure_date->format('Y-m-d')}}</td>
-                    <td style="text-align: center; vertical-align: middle;">{{$booking->adults}}</td>
-                    <td style="text-align: center; vertical-align: middle;">{{$booking->children}}</td>
-                    <td style="text-align: center; vertical-align: middle;">{{$booking->pets}}</td>
-                    <td style="text-align: center; vertical-align: middle;">{{$booking->amount}}</td>
-                    <td style="text-align: center; vertical-align: middle;">{{$booking->status}}</td>
-                    <td style="text-align: center; vertical-align: middle;">
-                        <a href="{{ route('admin.bookings.show', [ $booking->id ]) }}" type="button" class="btn btn-sm btn-success w-100 mb-2 house-calendar">
-                            Просмотр
-                        </a>
-                        <a href="{{ route('admin.bookings.edit', $booking) }}" class="btn btn-sm btn-primary w-100 mb-2">
-                            Редактирование
-                        </a>
-                        <form action="{{ route('admin.bookings.update-status', $booking->id) }}" method="POST">
-                            @csrf
-                            @method('PUT')
-
-                            <button 
-                                type="submit" 
-                                class="btn btn-sm btn-danger w-100"
-                                onclick="return confirm('Вы действительно хотите отменить бронирование?')">
-                                Отмена
-                            </button>
-                        </form> 
-                    </td>                                  
-                </tr>                
-
+                </tr>        
+                             
                 @endforeach             
         </tbody>        
     </table>
