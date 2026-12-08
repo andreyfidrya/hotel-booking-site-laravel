@@ -65,6 +65,7 @@
                         id="arrivalDate"
                         class="form-control booking-filter-date"
                         placeholder="Від"
+                        value="{{ request('arrival_date') }}"
                     >
                 </div>
 
@@ -79,6 +80,7 @@
                         id="departureDate"
                         class="form-control booking-filter-date"
                         placeholder="До"
+                        value="{{ request('departure_date') }}"
                     >
                 </div>
 
