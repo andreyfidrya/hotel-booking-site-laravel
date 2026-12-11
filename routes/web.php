@@ -19,10 +19,6 @@ Route::get('/booking/{house}', [BookingController::class, 'index'])
     ->whereNumber('house')
     ->name('booking.index');
 
-/*Route::get('/bookings', [BookingController::class, 'bookings'])
-    ->middleware('auth')
-    ->name('bookings.index');*/
-
 Route::post('/booking', [BookingController::class, 'store'])
     ->name('booking.store');
 
@@ -50,13 +46,16 @@ Route::prefix('admin-panel')->name('admin.')->middleware(['auth', 'admin'])->gro
     
     Route::resource('housetypes', HousetypeController::class);
 
+    Route::get('/bookings/search/', [ AdminBookingController::class, 'search' ])->name('bookings.search');
+
     Route::get('/bookings/create/{house}', [AdminBookingController::class, 'create'])->name('bookings.create-house');
     
     Route::resource('bookings', AdminBookingController::class);
 
     Route::put('/bookings/{booking}/status', [AdminBookingController::class, 'updateStatus'])->name('bookings.update-status');
     
-    Route::post('/bookings/create/booking/calculate', [AdminBookingController::class, 'calculatePrice'])->name('booking.calculate');
+    Route::post('/bookings/create/booking/calculate', [AdminBookingController::class, 'calculatePrice'])->name('booking.calculate');   
+    
 });
 
 require __DIR__.'/auth.php';

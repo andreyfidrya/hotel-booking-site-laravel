@@ -218,4 +218,9 @@ class BookingController extends Controller
     {
         //
     }
+
+    public function search(Request $request){
+        
+        return view('admin.bookings.search');        
+    }
 }

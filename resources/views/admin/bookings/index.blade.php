@@ -13,18 +13,22 @@
 
         <h2 class="mb-3">Фільтрація бронювань</h2>
         
-        <div class="mb-3">
-            <label for="bookingSearch" class="form-label booking-filter-label">
-                Пошук бронювань
-            </label>
+        <form action="{{ route('admin.bookings.search') }}" method="GET" class="search nav-form">
+            <div class="mb-3">
+                <label for="bookingSearch" class="form-label booking-filter-label">
+                    Пошук бронювань
+                </label>
 
-            <input
-                type="text"
-                class="form-control"
-                id="bookingSearch"
-                placeholder="Ім'я, Прізвища, телефон або email..."
-            >
-        </div>        
+                <input
+                    type="text"
+                    name="booking_search"
+                    class="form-control"
+                    id="bookingSearch"
+                    placeholder="Ім'я, Прізвища, телефон або email..."
+                >
+                
+            </div>
+        </form>        
 
         <h3 class="mb-3">Фільтри</h3>
 

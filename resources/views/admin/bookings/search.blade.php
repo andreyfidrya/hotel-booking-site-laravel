@@ -1,0 +1,3 @@
+<x-layouts.admin>
+Search page ... 
+</x-layouts.admin>
