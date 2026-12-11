@@ -181,6 +181,11 @@
                 @endforeach             
         </tbody>        
     </table>
+    
+    <div class="mt-3">
+    {{ $bookings->links() }}
+    </div>
+
 </x-layouts.admin>
 
 <script>

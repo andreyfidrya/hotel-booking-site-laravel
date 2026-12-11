@@ -51,7 +51,7 @@ class BookingController extends Controller
 
         }
 
-        $bookings = $query->latest()->get();
+        $bookings = $query->latest()->paginate(10);
         
         return view('admin.bookings.index', compact('bookings', 'houses', 'statuses'));
     }
