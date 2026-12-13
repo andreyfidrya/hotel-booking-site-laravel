@@ -21,14 +21,49 @@
 
                 <input
                     type="text"
-                    name="booking_search"
+                    name="search"
                     class="form-control"
-                    id="bookingSearch"
+                    id="search"
                     placeholder="Ім'я, Прізвища, телефон або email..."
                 >
                 
             </div>
-        </form>        
+        </form>
+        
+        <script type="text/javascript">					
+				
+		$(document).ready(function () {
+
+            var path = "{{ route('admin.autocomplete') }}";
+
+            $("#search").autocomplete({
+                minLength: 2,
+
+                source: function(request, response) {
+
+                    $.ajax({
+                        url: path,
+                        dataType: "json",
+                        data: {
+                            search: request.term
+                        },
+                        success: function(data) {
+                            response(data);
+                        }
+                    });
+
+                },
+
+                select: function(event, ui) {
+                    $("#search").val(ui.item.value);
+                    return false;
+                }
+
+            });
+
+        });
+  
+		</script>
 
         <h3 class="mb-3">Фільтри</h3>
 

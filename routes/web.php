@@ -9,6 +9,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\Admin\BookingController as AdminBookingController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Admin\SearchController as AdminSearchController;
 use Illuminate\Support\Facades\Route; 
 
 Route::get('/', [HomeController::class, 'index'])->name('home.index');
@@ -54,7 +55,9 @@ Route::prefix('admin-panel')->name('admin.')->middleware(['auth', 'admin'])->gro
 
     Route::put('/bookings/{booking}/status', [AdminBookingController::class, 'updateStatus'])->name('bookings.update-status');
     
-    Route::post('/bookings/create/booking/calculate', [AdminBookingController::class, 'calculatePrice'])->name('booking.calculate');   
+    Route::post('/bookings/create/booking/calculate', [AdminBookingController::class, 'calculatePrice'])->name('booking.calculate'); 
+    
+    Route::get('/autocomplete', [AdminSearchController::class, 'autocomplete'])->name('autocomplete');
     
 });
 

@@ -220,7 +220,25 @@ class BookingController extends Controller
     }
 
     public function search(Request $request){
+
+        $houses = House::all();    
+
+        $search = $request->input('search');
+
+        $bookings = Booking::query()
+            ->where('full_name', 'LIKE', "%{$search}%")
+            ->orWhere('phone', 'LIKE', "%{$search}%")
+            ->orWhere('email', 'LIKE', "%{$search}%")
+            ->get();        
         
-        return view('admin.bookings.search');        
+        return view('admin.bookings.search', compact('bookings', 'houses'));        
+    }
+
+    public function autocomplete(Request $request)
+    {
+        $data = Sample::select("title as value", "id")
+                    ->where('title', 'LIKE', '%'. $request->get('search'). '%')
+                    ->get();
+        return response()->json($data);
     }
 }
