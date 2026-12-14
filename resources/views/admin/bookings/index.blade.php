@@ -110,7 +110,7 @@
 
                 <div class="col-md-6">
                     <label for="departureDate" class="form-label booking-filter-label">
-                        Дата выїзду
+                        Дата виїзду
                     </label>
 
                     <input
