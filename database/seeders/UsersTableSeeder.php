@@ -14,16 +14,25 @@ class UsersTableSeeder extends Seeder
             [
                 'name' => 'Admin',
                 'phone' => '+380501112204',
-                'email' => 'admin@example.com',
+                'email' => 'admin@gmail.com',
                 'password' => Hash::make('12345678'),
-                'usertype' => 'admin', // если есть такой столбец
+                'usertype' => 'admin', 
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
             [
                 'name' => 'User',
                 'phone' => '+380501112206',
-                'email' => 'user@example.com',
+                'email' => 'user@gmail.com',
+                'password' => Hash::make('12345678'),
+                'usertype' => 'user',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'name' => 'Фідря Андрій Ігорович',
+                'phone' => '+380669800549',
+                'email' => 'findhostcoupons@gmail.com',
                 'password' => Hash::make('12345678'),
                 'usertype' => 'user',
                 'created_at' => now(),
