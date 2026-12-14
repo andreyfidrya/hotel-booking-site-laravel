@@ -362,20 +362,26 @@
 				                        <a class="nav-link" href="mailbox-folder.html">
 				                            <span class="float-end badge badge-primary">182</span>
 				                            <i class="bx bx-envelope" aria-hidden="true"></i>
-				                            <span>Розсилки</span>
+				                            <span>Повідомлення</span>
 				                        </a>                        
 				                    </li>
 									<li>
 				                        <a class="nav-link" href="mailbox-folder.html">
 				                            <span class="float-end badge badge-primary">182</span>
 				                            <i class="bx bx-envelope" aria-hidden="true"></i>
-				                            <span>Повідомлення</span>
+				                            <span>Розсилки</span>
 				                        </a>                        
-				                    </li>
+				                    </li>									
 									<li>
 				                        <a class="nav-link" href="#">
 				                            <i class="bx bx-dollar" aria-hidden="true"></i>
 				                            <span>Прибутки</span>
+				                        </a> 				                        
+				                    </li>
+									<li>
+				                        <a class="nav-link" href="#">
+				                            <i class="bx bx-user" aria-hidden="true"></i>
+				                            <span>Користувачи</span>
 				                        </a> 				                        
 				                    </li>
 				                </ul>
