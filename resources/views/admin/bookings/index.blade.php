@@ -2,7 +2,7 @@
 
     <link rel="stylesheet" href="{{ asset('css/admin-custom.css') }}">
     
-    <h1 class="mb-4">Всі бронювания</h1>
+    <h1 class="mb-4">Всі бронювання</h1>
 
     <a href="{{ route('admin.bookings.create') }}" 
        class="btn btn-success mb-4">

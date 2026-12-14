@@ -331,13 +331,13 @@
 				                    <li>
 				                        <a class="nav-link" href="{{ route('admin.bookings.index') }}">
 				                            <i class="bx bx-cart-alt" aria-hidden="true"></i>
-				                            <span>Бронювания будинків</span>
+				                            <span>Бронювання будинків</span>
 				                        </a>				                        
 				                    </li>
 									<li>
 				                        <a class="nav-link" href="#">
 				                            <i class="bx bx-cart-alt" aria-hidden="true"></i>
-				                            <span>Бронювания бані</span>
+				                            <span>Бронювання бані</span>
 				                        </a>				                        
 				                    </li>
 									<li>
@@ -357,6 +357,13 @@
 				                            <i class="bx bx-gift" aria-hidden="true"></i>
 				                            <span>Купони на знижку</span>
 				                        </a> 				                        
+				                    </li>
+									<li>
+				                        <a class="nav-link" href="mailbox-folder.html">
+				                            <span class="float-end badge badge-primary">182</span>
+				                            <i class="bx bx-envelope" aria-hidden="true"></i>
+				                            <span>Розсилки</span>
+				                        </a>                        
 				                    </li>
 									<li>
 				                        <a class="nav-link" href="mailbox-folder.html">
