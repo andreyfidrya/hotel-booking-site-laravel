@@ -2,17 +2,10 @@
 
     <link rel="stylesheet" href="{{ asset('css/admin-custom.css') }}">
     
-    <h1 class="mb-4">Всі бронювання</h1>
-
-    <a href="{{ route('admin.bookings.create') }}" 
-       class="btn btn-success mb-4">
-        Додати бронювання
-    </a>
+    <h1 class="mb-4">Всі бронювання</h1>    
     
     <div class="mb-4">
-
-        <h2 class="mb-3">Фільтрація бронювань</h2>
-        
+               
         <form action="{{ route('admin.bookings.search') }}" method="GET" class="search nav-form">
             <div class="mb-3">
                 <label for="bookingSearch" class="form-label booking-filter-label">

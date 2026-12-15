@@ -328,17 +328,52 @@
 											</li>
 										</ul>													                       
 				                    </li>									
-				                    <li>
-				                        <a class="nav-link" href="{{ route('admin.bookings.index') }}">
+				                    <li class="nav-parent">
+				                        <a class="nav-link">
 				                            <i class="bx bx-cart-alt" aria-hidden="true"></i>
 				                            <span>Бронювання будинків</span>
-				                        </a>				                        
+				                        </a>
+										<ul class="nav nav-children">
+											<li>
+												<a class="nav-link" href="{{ route('admin.bookings.index') }}">
+													Всі бронювання
+												</a>
+											</li>
+										</ul>
+										<ul class="nav nav-children">
+											<li>
+												<a class="nav-link" href="{{ route('admin.bookings.create') }}">
+													Додати бронювання
+												</a>
+											</li>
+										</ul>				                        
 				                    </li>
-									<li>
-				                        <a class="nav-link" href="{{ route('admin.sauna-bookings.index') }}">
+									<li class="nav-parent">
+				                        <a class="nav-link">
 				                            <i class="bx bx-cart-alt" aria-hidden="true"></i>
-				                            <span>Бронювання бані</span>
-				                        </a>				                        
+				                            <span>Бронювання сауни</span>
+				                        </a>
+										<ul class="nav nav-children">
+											<li>
+												<a class="nav-link" href="{{ route('admin.sauna-bookings.index') }}">
+													Всі бронювання
+												</a>
+											</li>
+										</ul>
+										<ul class="nav nav-children">
+											<li>
+												<a class="nav-link" href="{{ route('admin.sauna-bookings.create') }}">
+													Додати бронювання
+												</a>
+											</li>
+										</ul>
+										<ul class="nav nav-children">
+											<li>
+												<a class="nav-link" href="#">
+													Вартість бронювання
+												</a>
+											</li>
+										</ul>													                        
 				                    </li>
 									<li>
 				                        <a class="nav-link" href="#">
