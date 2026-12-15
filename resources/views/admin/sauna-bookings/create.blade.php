@@ -1,0 +1,3 @@
+<x-layouts.admin>
+Create a sauna booking ...
+</x-layouts.admin>

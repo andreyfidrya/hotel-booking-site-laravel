@@ -14,7 +14,7 @@ class SaunaBookingController extends Controller
 
     public function create()
     {
-        //
+        return view('admin.sauna-bookings.create');
     }
 
     public function store(Request $request)
