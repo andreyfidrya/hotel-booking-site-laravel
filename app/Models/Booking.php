@@ -41,4 +41,9 @@ class Booking extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function saunabooking()
+    {
+        return $this->hasMany(SaunaBooking::class);
+    }
 }
