@@ -60,6 +60,8 @@ Route::prefix('admin-panel')->name('admin.')->middleware(['auth', 'admin'])->gro
     
     Route::get('/autocomplete', [AdminSearchController::class, 'autocomplete'])->name('autocomplete');
 
+    Route::get('/sauna-bookings/search', [AdminSearchController::class, 'saunaBookings'])->name('sauna-bookings.search');
+
     Route::resource('sauna-bookings', SaunaBookingController::class);
     
 });

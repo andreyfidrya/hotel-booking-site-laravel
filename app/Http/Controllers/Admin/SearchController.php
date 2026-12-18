@@ -20,4 +20,37 @@ class SearchController extends Controller
                     
         return response()->json($data);
     }
+
+    public function saunaBookings(Request $request)
+    {
+        $search = $request->get('search');
+
+        if (mb_strlen(trim($search)) < 2) {
+            return response()->json([]);
+        }
+
+        $bookings = Booking::with('house:id,name')
+            ->where('status', 'оплачен')
+            ->where(function ($query) use ($search) {
+                $query->where('full_name', 'LIKE', "%{$search}%")
+                    ->orWhere('phone', 'LIKE', "%{$search}%")
+                    ->orWhere('email', 'LIKE', "%{$search}%");
+            })
+            ->latest()
+            ->limit(10)
+            ->get();
+
+        $data = $bookings->map(function ($booking) {
+            return [
+                'id' => $booking->id,
+                'label' => $booking->full_name
+                    . ' — ' . $booking->house->name
+                    . ' — ' . $booking->arrival_date->format('d.m.Y')
+                    . ' – ' . $booking->departure_date->format('d.m.Y'),
+                'value' => $booking->full_name,
+            ];
+        });
+
+        return response()->json($data);
+    }
 }
