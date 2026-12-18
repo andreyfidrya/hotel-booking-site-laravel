@@ -31,6 +31,7 @@ class SearchController extends Controller
 
         $bookings = Booking::with('house:id,name')
             ->where('status', 'оплачен')
+            ->whereDate('departure_date', '>=', today())
             ->where(function ($query) use ($search) {
                 $query->where('full_name', 'LIKE', "%{$search}%")
                     ->orWhere('phone', 'LIKE', "%{$search}%")

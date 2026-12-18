@@ -3,7 +3,7 @@
     <h1 class="mb-4">Додати бронювання сауни</h1>
 
     <div class="mb-4">
-        <form action="" method="GET" class="search nav-form">
+        
             <div class="mb-3">
                 <label for="bookingSearch" class="form-label booking-filter-label">
                     Пошук бронювань
@@ -15,10 +15,19 @@
                     class="form-control"
                     id="booking-search"
                     placeholder="Ім'я, Прізвища, телефон або email..."
-                >
-                
+                >                
             </div>
-        </form>
+        
+
+        <div class="mb-3">
+            <label for="booking_id" class="form-label">
+                Оберіть бронювання
+            </label>
+
+            <select name="booking_id" id="booking_id" class="form-select">
+                <option value="">Спочатку знайдіть бронювання</option>
+            </select>
+        </div>
 
         <script type="text/javascript">					
 				
@@ -45,7 +54,7 @@
                 },
 
                 select: function(event, ui) {
-                    $("#search").val(ui.item.value);
+                    $("#booking-search").val(ui.item.value);
                     return false;
                 }
 
