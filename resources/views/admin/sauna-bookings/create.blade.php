@@ -53,11 +53,7 @@
 
                 },
 
-                select: function(event, ui) {
-
-                    $("#booking-search").val(ui.item.value);
-
-                    $("#booking_id").empty();
+                select: function(event, ui) {                    
 
                     $("#booking_id").append(
                         $("<option>", {
