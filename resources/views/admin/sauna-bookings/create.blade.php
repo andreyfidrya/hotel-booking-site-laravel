@@ -29,7 +29,7 @@
             </select>
         </div>
 
-        <script type="text/javascript">					
+        <script type="text/javascript">				
 				
 		$(document).ready(function () {
 
@@ -54,13 +54,33 @@
                 },
 
                 select: function(event, ui) {
+
                     $("#booking-search").val(ui.item.value);
+
+                    $("#booking_id").empty();
+
+                    $("#booking_id").append(
+                        $("<option>", {
+                            value: ui.item.id,
+                            text: ui.item.label,
+                            selected: true
+                        })
+                    );
+
                     return false;
                 }
 
             });
+            
+            $("#booking-search").on("input", function() {
 
-        });
+                    $("#booking_id").empty().append(
+                        '<option value="">Спочатку знайдіть бронювання</option>'
+                    );
+
+                });
+
+            });
   
 		</script>
     </div>
