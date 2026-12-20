@@ -64,13 +64,17 @@
                     );
 
                     return false;
+                },
+
+                close: function() {
+                    $("#booking-search").val("");
                 }
 
             });
             
-            $("#booking-search").on("input", function() {
-
-                    $("#booking_id").empty().append(
+            $("#booking-search").on("input", function() {                
+                    
+                $("#booking_id").empty().append(
                         '<option value="">Спочатку знайдіть бронювання</option>'
                     );
 
