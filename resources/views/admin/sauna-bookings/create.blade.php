@@ -4,20 +4,19 @@
 
     <div class="mb-4">
         
-            <div class="mb-3">
-                <label for="bookingSearch" class="form-label booking-filter-label">
-                    Пошук бронювань
-                </label>
+        <div class="mb-3">
+            <label for="bookingSearch" class="form-label booking-filter-label">
+                Пошук бронювань
+            </label>
 
-                <input
-                    type="text"
-                    name="search"
-                    class="form-control"
-                    id="booking-search"
-                    placeholder="Ім'я, Прізвища, телефон або email..."
-                >                
-            </div>
-        
+            <input
+                type="text"
+                name="search"
+                class="form-control"
+                id="booking-search"
+                placeholder="Ім'я, Прізвища, телефон або email..."
+            >                
+        </div>        
 
         <div class="mb-3">
             <label for="booking_id" class="form-label">
@@ -27,6 +26,21 @@
             <select name="booking_id" id="booking_id" class="form-select">
                 <option value="">Спочатку знайдіть бронювання</option>
             </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="booking_date" class="form-label">
+                Дата відвідування сауни
+            </label>
+
+            <input
+                type="text"
+                name="booking_date"
+                id="booking_date"
+                class="form-control"
+                placeholder="Оберіть дату"
+                autocomplete="off"
+            >
         </div>
 
         <script type="text/javascript">				
@@ -81,8 +95,17 @@
                 });
 
             });
+
+            $(document).ready(function () {
+
+                $("#booking_date").datepicker({
+                    dateFormat: "yy-mm-dd",
+                    minDate: 0
+                });
+
+            });
   
 		</script>
-    </div>
+    </div>    
 
 </x-layouts.admin>
