@@ -93,9 +93,17 @@
                     departureDate = $.datepicker.formatDate('yy-mm-dd', departureDate);
 
                     $("#booking_date").val("");
-                    
+
+                    var today = new Date();
+
+                    var minDate = new Date(arrivalDate);
+
+                    if (minDate < today) {
+                        minDate = today;
+                    }
+
                     $("#booking_date").datepicker("option", {
-                        minDate: arrivalDate,
+                        minDate: minDate,
                         maxDate: departureDate
                     });
 
