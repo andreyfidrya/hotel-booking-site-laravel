@@ -50,8 +50,8 @@
 
 		<!-- Head Libs -->
 		<script src="{{ asset('admin/vendor/modernizr/modernizr.js') }}"></script>
-		<script src="{{ asset('vendor/jquery/jquery.min.js') }}"></script>
-		<script src="{{ asset('vendor/jquery-ui/jquery-ui.min.js') }}"></script>		
+		<script src="{{ asset('admin/vendor/jquery/jquery.min.js') }}"></script>
+		<script src="{{ asset('admin/vendor/jquery-ui/jquery-ui.min.js') }}"></script>		
 
 	</head>
 	<body>

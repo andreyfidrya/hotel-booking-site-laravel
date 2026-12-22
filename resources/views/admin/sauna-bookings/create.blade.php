@@ -43,12 +43,22 @@
             >
         </div>
 
-        <script type="text/javascript">				
+        <script type="text/javascript">		
 				
 		$(document).ready(function () {
 
             var path = "{{ route('admin.sauna-bookings.search') }}";
 
+            // Инициализация Datepicker
+            $("#booking_date").datepicker({
+                dateFormat: "yy-mm-dd",
+                minDate: 0,
+                beforeShow: function() {
+                    return $("#booking_id").val() !== "";
+                }
+            });
+
+            // Autocomplete
             $("#booking-search").autocomplete({
                 minLength: 2,
 
@@ -67,15 +77,30 @@
 
                 },
 
-                select: function(event, ui) {                    
+                select: function(event, ui) {
 
                     $("#booking_id").append(
                         $("<option>", {
                             value: ui.item.id,
-                            text: ui.item.label,
-                            selected: true
+                            text: ui.item.label
                         })
                     );
+
+                    $("#booking_id").val(ui.item.id);
+
+                    var arrivalDate = new Date(ui.item.arrival_date);
+                    var departureDate = new Date(ui.item.departure_date);
+
+                    arrivalDate = $.datepicker.formatDate('yy-mm-dd', arrivalDate);
+                    departureDate = $.datepicker.formatDate('yy-mm-dd', departureDate);
+
+                    $("#booking_date").val("");
+
+                    // Устанавливаем ограничения дат
+                    $("#booking_date").datepicker("option", {
+                        minDate: arrivalDate,
+                        maxDate: departureDate
+                    });
 
                     return false;
                 },
@@ -85,25 +110,18 @@
                 }
 
             });
-            
-            $("#booking-search").on("input", function() {                
-                    
+
+            $("#booking-search").on("input", function() {
+
                 $("#booking_id").empty().append(
-                        '<option value="">Спочатку знайдіть бронювання</option>'
-                    );
+                    '<option value="">Спочатку знайдіть бронювання</option>'
+                );
 
-                });
-
-            });
-
-            $(document).ready(function () {
-
-                $("#booking_date").datepicker({
-                    dateFormat: "yy-mm-dd",
-                    minDate: 0
-                });
+                $("#booking_date").val("");
 
             });
+
+        });                    
   
 		</script>
     </div>    

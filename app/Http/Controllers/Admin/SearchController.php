@@ -49,6 +49,8 @@ class SearchController extends Controller
                     . ' — ' . $booking->arrival_date->format('d.m.Y')
                     . ' – ' . $booking->departure_date->format('d.m.Y'),
                 'value' => $booking->full_name,
+                'arrival_date' => $booking->arrival_date,
+                'departure_date' => $booking->departure_date,
             ];
         });
 
