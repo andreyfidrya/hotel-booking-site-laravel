@@ -48,8 +48,7 @@
 		$(document).ready(function () {
 
             var path = "{{ route('admin.sauna-bookings.search') }}";
-
-            // Инициализация Datepicker
+            
             $("#booking_date").datepicker({
                 dateFormat: "yy-mm-dd",
                 minDate: 0,
@@ -57,8 +56,7 @@
                     return $("#booking_id").val() !== "";
                 }
             });
-
-            // Autocomplete
+            
             $("#booking-search").autocomplete({
                 minLength: 2,
 
@@ -95,8 +93,7 @@
                     departureDate = $.datepicker.formatDate('yy-mm-dd', departureDate);
 
                     $("#booking_date").val("");
-
-                    // Устанавливаем ограничения дат
+                    
                     $("#booking_date").datepicker("option", {
                         minDate: arrivalDate,
                         maxDate: departureDate
