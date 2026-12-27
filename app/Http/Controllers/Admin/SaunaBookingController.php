@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\Saunabooking\Save as SaveRequest;
 use Illuminate\Http\Request;
 
 class SaunaBookingController extends Controller
