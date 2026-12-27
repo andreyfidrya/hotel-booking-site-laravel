@@ -43,33 +43,34 @@
             >
         </div>
 
-        <div class="mb-3">
-            <label for="start_time" class="form-label">
-                Час початку
-            </label>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="start_time" class="form-label">
+                    Час початку
+                </label>
 
-            <input
-                type="time"
-                name="start_time"
-                id="start_time"
-                class="form-control"
-                step="3600"
-            >
-        </div>
+                <input
+                    type="time"
+                    name="start_time"
+                    id="start_time"
+                    class="form-control"
+                    step="3600"
+                >
+            </div>
 
-        <div class="mb-3">
-            <label for="end_time" class="form-label">
-                Час завершення
-            </label>
+            <div class="col-md-6 mb-3">
+                <label for="end_time" class="form-label">
+                    Час завершення
+                </label>
 
-            <input
-                type="time"
-                name="end_time"
-                id="end_time"
-                class="form-control"
-                step="3600"
-            >
-        </div>
+                <input
+                    type="time"
+                    name="end_time"
+                    id="end_time"
+                    class="form-control"
+                    step="3600"
+                >
+            </div>
 
         <script type="text/javascript">		
 				
