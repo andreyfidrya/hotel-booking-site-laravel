@@ -182,6 +182,30 @@
 
             });
 
+            $("#start_time").on("change", function() {
+
+                var startTime = $(this).val();
+
+                $("#end_time option").each(function() {
+
+                    var endTime = $(this).val();
+
+                    if (endTime === "") {
+                        return;
+                    }
+
+                    if (endTime <= startTime) {
+                        $(this).prop("disabled", true);
+                    } else {
+                        $(this).prop("disabled", false);
+                    }
+
+                });
+
+                $("#end_time").val("");
+
+            });
+
         });                    
   
 		</script>
