@@ -2,6 +2,10 @@
 
     <h1 class="mb-4">Додати бронювання сауни</h1>
 
+    <form action="{{ route('admin.sauna-bookings.store') }}" method="POST">
+
+    @csrf
+
     <div class="mb-4">
         
         <div class="mb-3">
@@ -317,6 +321,10 @@
         });                    
   
 		</script>
-    </div>        
+    </div>
+    <button type="submit" class="btn btn-primary">
+        Зберегти бронювання
+    </button>
+    </form>        
 
 </x-layouts.admin>
