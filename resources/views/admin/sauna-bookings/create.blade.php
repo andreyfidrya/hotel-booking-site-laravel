@@ -230,42 +230,42 @@
 
             var startTime = $("#start_time").val();
 
-            $("#end_time option").each(function() {
+        $("#end_time option").each(function() {
 
-                        var endTime = $(this).val();
+                    var endTime = $(this).val();
 
-                        if (endTime === "") {
-                            return;
+                    if (endTime === "") {
+                        return;
+                    }
+
+                    var unavailable = false;
+
+                    if (startTime !== "") {
+
+                        if (endTime <= startTime) {
+                            unavailable = true;
                         }
 
-                        var unavailable = false;
+                        occupiedIntervals.forEach(function(booking) {
 
-                        if (startTime !== "") {
-
-                            if (endTime <= startTime) {
+                            if (
+                                startTime < booking.end_time &&
+                                endTime > booking.start_time
+                            ) {
                                 unavailable = true;
                             }
 
-                            occupiedIntervals.forEach(function(booking) {
+                        });
 
-                                if (
-                                    startTime < booking.end_time &&
-                                    endTime > booking.start_time
-                                ) {
-                                    unavailable = true;
-                                }
+                    }
 
-                            });
+                    $(this).prop("disabled", unavailable);
 
-                        }
+                });
 
-                        $(this).prop("disabled", unavailable);
+                $("#end_time").val("");
 
-                    });
-
-                    $("#end_time").val("");
-
-                }
+            }
 
         // обработчик изменения даты:
 
