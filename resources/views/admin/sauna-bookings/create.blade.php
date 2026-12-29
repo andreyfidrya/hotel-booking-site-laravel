@@ -108,8 +108,13 @@
             $("#booking_date").datepicker({
                 dateFormat: "yy-mm-dd",
                 minDate: 0,
+
                 beforeShow: function() {
                     return $("#booking_id").val() !== "";
+                },
+
+                onSelect: function() {
+                    $(this).trigger("change");
                 }
             });
             
@@ -184,27 +189,130 @@
 
             $("#start_time").on("change", function() {
 
-                var startTime = $(this).val();
+                updateEndOptions();
 
-                $("#end_time option").each(function() {
+            });
 
-                    var endTime = $(this).val();
+            // новый код
 
-                    if (endTime === "") {
+            var availabilityPath = "{{ route('admin.sauna-bookings.availability') }}";
+
+            var occupiedIntervals = [];
+
+            // функция, которая будет обновлять доступность времени начала:
+
+            function updateStartOptions() {
+
+            $("#start_time option").each(function() {
+
+                    var startTime = $(this).val();
+
+                    if (startTime === "") {
                         return;
                     }
 
-                    if (endTime <= startTime) {
-                        $(this).prop("disabled", true);
-                    } else {
-                        $(this).prop("disabled", false);
-                    }
+                    var occupied = occupiedIntervals.some(function(booking) {
+
+                        return startTime >= booking.start_time &&
+                            startTime < booking.end_time;
+
+                    });
+
+                    $(this).prop("disabled", occupied);
 
                 });
 
-                $("#end_time").val("");
+            }
+
+            // функция, которая будет проверять доступность времени завершения:
+
+            function updateEndOptions() {
+
+    var startTime = $("#start_time").val();
+
+    $("#end_time option").each(function() {
+
+                var endTime = $(this).val();
+
+                if (endTime === "") {
+                    return;
+                }
+
+                var unavailable = false;
+
+                if (startTime !== "") {
+
+                    if (endTime <= startTime) {
+                        unavailable = true;
+                    }
+
+                    occupiedIntervals.forEach(function(booking) {
+
+                        if (
+                            startTime < booking.end_time &&
+                            endTime > booking.start_time
+                        ) {
+                            unavailable = true;
+                        }
+
+                    });
+
+                }
+
+                $(this).prop("disabled", unavailable);
 
             });
+
+            $("#end_time").val("");
+
+        }
+
+        // обработчик изменения даты:
+
+        $("#booking_date").on("change", function() {
+
+            var bookingDate = $(this).val();
+
+            $("#start_time").val("");
+            $("#end_time").val("");
+
+            occupiedIntervals = [];
+
+            if (bookingDate === "") {
+                updateStartOptions();
+                updateEndOptions();
+                return;
+            }
+
+            $.ajax({
+
+                url: availabilityPath,
+
+                dataType: "json",
+
+                data: {
+                    booking_date: bookingDate
+                },
+
+                success: function(data) {                    
+
+                    occupiedIntervals = data.map(function(booking) {
+                        return {
+                            start_time: booking.start_time.substring(0, 5),
+                            end_time: booking.end_time.substring(0, 5)
+                        };
+                    });
+
+                    updateStartOptions();
+                    updateEndOptions();
+
+                }
+
+            });
+
+        });
+
+        // 
 
         });                    
   

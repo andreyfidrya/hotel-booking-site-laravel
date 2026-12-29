@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Saunabooking\Save as SaveRequest;
 use Illuminate\Http\Request;
+use App\Models\SaunaBooking;
 
 class SaunaBookingController extends Controller
 {
@@ -42,4 +43,18 @@ class SaunaBookingController extends Controller
     {
         //
     }
+    
+    public function availability(Request $request)
+    {
+        $request->validate([
+            'booking_date' => ['required', 'date'],
+        ]);
+
+        $bookings = SaunaBooking::where('booking_date', $request->booking_date)
+            ->whereIn('status', ['неоплаченный', 'оплачен'])
+            ->get(['start_time', 'end_time']);
+
+        return response()->json($bookings);
+    }
+    
 }

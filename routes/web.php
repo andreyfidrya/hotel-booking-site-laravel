@@ -62,7 +62,10 @@ Route::prefix('admin-panel')->name('admin.')->middleware(['auth', 'admin'])->gro
 
     Route::get('/sauna-bookings/search', [AdminSearchController::class, 'saunaBookings'])->name('sauna-bookings.search');
 
-    Route::resource('sauna-bookings', SaunaBookingController::class);
+    Route::get('/sauna-bookings/availability',[SaunaBookingController::class, 'availability'])->name('sauna-bookings.availability');
+    
+    Route::resource('sauna-bookings', SaunaBookingController::class);   
+    
     
 });
 
