@@ -228,44 +228,44 @@
 
             function updateEndOptions() {
 
-    var startTime = $("#start_time").val();
+            var startTime = $("#start_time").val();
 
-    $("#end_time option").each(function() {
+            $("#end_time option").each(function() {
 
-                var endTime = $(this).val();
+                        var endTime = $(this).val();
 
-                if (endTime === "") {
-                    return;
-                }
-
-                var unavailable = false;
-
-                if (startTime !== "") {
-
-                    if (endTime <= startTime) {
-                        unavailable = true;
-                    }
-
-                    occupiedIntervals.forEach(function(booking) {
-
-                        if (
-                            startTime < booking.end_time &&
-                            endTime > booking.start_time
-                        ) {
-                            unavailable = true;
+                        if (endTime === "") {
+                            return;
                         }
+
+                        var unavailable = false;
+
+                        if (startTime !== "") {
+
+                            if (endTime <= startTime) {
+                                unavailable = true;
+                            }
+
+                            occupiedIntervals.forEach(function(booking) {
+
+                                if (
+                                    startTime < booking.end_time &&
+                                    endTime > booking.start_time
+                                ) {
+                                    unavailable = true;
+                                }
+
+                            });
+
+                        }
+
+                        $(this).prop("disabled", unavailable);
 
                     });
 
+                    $("#end_time").val("");
+
                 }
-
-                $(this).prop("disabled", unavailable);
-
-            });
-
-            $("#end_time").val("");
-
-        }
 
         // обработчик изменения даты:
 
